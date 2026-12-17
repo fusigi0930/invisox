@@ -1,5 +1,6 @@
 #include "cscriptstore.h"
 #include "cluainterpreter.h"
+#include "ccinterpreter.h"
 #include "engine.h"
 #include "debug.h"
 #include "invisox_common.h"
@@ -43,7 +44,8 @@
 #define XML_ITEM_FILE                           "file"
 #define XML_ITEM_DESC                           "desc"
 #define XML_ITEM_INTERPRETER                    "interp"
-#define XML_ITEM_INTERPRETER_CLING              "c/c++"
+#define XML_ITEM_INTERPRETER_ASCPP              "c/c++"
+#define XML_ITEM_INTERPRETER_ASCPP2             "cpp"
 #define XML_ITEM_INTERPRETER_PHP                "php"
 #define XML_ITEM_INTERPRETER_BASIC              "basic"
 #define XML_ITEM_INTERPRETER_JAVASCRIPT         "javascript"
@@ -124,9 +126,12 @@ CScriptStore::SScriptInfo& CScriptStore::SScriptInfo::operator=(const QVariant &
 			desc=pMap.value().toString();
 		}
 		else if (0 == pMap.key().compare(LIST_INTERPRETER)) {
-			if (0 == pMap.value().toString().compare(XML_ITEM_INTERPRETER_CLING)) {
+            if (0 == pMap.value().toString().compare(XML_ITEM_INTERPRETER_ASCPP)) {
 				interp=_INTERP_CPP;
 			}
+            if (0 == pMap.value().toString().compare(XML_ITEM_INTERPRETER_ASCPP2)) {
+                interp=_INTERP_CPP;
+            }
 			else if (0 == pMap.value().toString().compare(XML_ITEM_INTERPRETER_PHP)) {
 				interp=_INTERP_PHP;
 			}
@@ -252,7 +257,7 @@ bool CScriptStore::getItems() {
 					switch (info.interp) {
 						default:
 						case _INTERP_CPP:
-							m_currentItem.insert(LIST_INTERPRETER, XML_ITEM_INTERPRETER_CLING);
+                            m_currentItem.insert(LIST_INTERPRETER, XML_ITEM_INTERPRETER_ASCPP);
 							break;
 						case _INTERP_BASIC:
 							m_currentItem.insert(LIST_INTERPRETER, XML_ITEM_INTERPRETER_BASIC);
@@ -338,7 +343,7 @@ bool CScriptStore::writeItem(CScriptStore::SScriptInfo &info) {
 	// interp
 	m_xmlWriter.writeStartElement(XML_ITEM_INTERPRETER);
 	m_xmlWriter.writeCharacters(QString().sprintf("%d", static_cast<int>(info.interp)));
-	//_DMSG("interp: %d", static_cast<int>(info.interp));
+    _DMSG("interp: %d", static_cast<int>(info.interp));
 	m_xmlWriter.writeEndElement();
 	return true;
 }
@@ -578,11 +583,14 @@ int CScriptStore::runItem(QString action) {
 	}
 
 	CBasedInterpreter *base = nullptr;
-
+    _DMSG("interp: %d %d %d", pFind->second.interp, _INTERP_CPP, _INTERP_LUA);
 	switch (pFind->second.interp) {
 		case _INTERP_LUA:
 			base = new CLuaInterpreter();
 			break;
+        case _INTERP_CPP:
+            base = new CCInterpreter();
+            break;
 		default:
 			_DMSG("not support script now!");
 			return 1;
@@ -719,7 +727,9 @@ int CScriptStore::slotTest() {
     runtime = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
     _DMSG("old gui get screen time: %lld", runtime.count());
 #endif
-    cmTest();
+    //cmTest();
+    CCInterpreter *cinterp = new CCInterpreter;
+    cinterp->slotRun("X:\\project\\pc_app\\invisox\\out\\debug\\test.as");
 	return 0;
 }
 

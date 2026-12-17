@@ -184,9 +184,9 @@ Dialog {
 		id: comboInterp
 		x: labelInterp.x+labelInterp.paintedWidth +3
 		y: labelInterp.y-3
-		currentIndex: 0
+        currentIndex: 1
 
-		model: [qsTr("Lua"), qsTr("cpp")]
+        model: [qsTr("Lua"), qsTr("cpp")]
 		onCurrentIndexChanged: {
 			initFoucs();
 		}

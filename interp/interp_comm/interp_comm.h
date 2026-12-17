@@ -25,11 +25,14 @@ struct SRpiEvent {
 struct SMatchData {
 	int x;
 	int y;
+    double fScore;
 };
 
+#define _MODE_INPUT_EVENT_MODE_BEGIN 0
 #define _MODE_INPUT_EVENT_WM	1
 #define _MODE_INPUT_EVENT_FUNC	0
 #define _MODE_INPUT_EVENT_RASPBERRY 2
+#define _MODE_INPUT_EVENT_MODE_END _MODE_INPUT_EVENT_RASPBERRY
 
 #define _TYPE_EVENT_KEY		0
 #define _TYPE_EVENT_MOUSE	1
@@ -46,7 +49,7 @@ struct SMatchData {
 
 extern "C"
 {
-    INTERP_COMMSHARED_EXPORT int cmCvMatch(QString img, QString patFile, int left, int top, int width, int height, SMatchData *out, int disp_id = 0);
+    INTERP_COMMSHARED_EXPORT int cmCvMatch(QString img, QString patFile, int left, int top, int width, int height, SMatchData *out);
 	INTERP_COMMSHARED_EXPORT void* cmCvCapScreen(int disp_id = 0);
 	INTERP_COMMSHARED_EXPORT void cmCvFreeMem(void *data);
 	INTERP_COMMSHARED_EXPORT void cmCvShow(QString name, void *data);

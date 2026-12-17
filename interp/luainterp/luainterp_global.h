@@ -1,5 +1,5 @@
-#ifndef CINTERP_GLOBAL_H
-#define CINTERP_GLOBAL_H
+#ifndef LUAINTERP_GLOBAL_H
+#define LUAINTERP_GLOBAL_H
 
 #include <QtCore/qglobal.h>
 

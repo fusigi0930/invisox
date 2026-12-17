@@ -3,7 +3,9 @@ set OUTDIR=%PROJDIR%\release
 set PROJNAME=invisOX
 set RELEASEDIR=%PROJDIR%\out\release
 
+echo remove folder %OUTDIR% ...
 rd /s/q %OUTDIR%
+echo remove folder %RELEASEDIR%
 rd /s/q %RELEASEDIR%
 mkdir %OUTDIR%
 qmake -o %OUTDIR% -recursive %PROJNAME%.pro CONFIG+=release
@@ -32,3 +34,4 @@ goto _BUILD_END
 echo "build failed"
 
 :_BUILD_END
+cd %PROJDIR%

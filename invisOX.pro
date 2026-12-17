@@ -1,16 +1,9 @@
 TEMPLATE = subdirs
 
 SUBDIRS += ui \
-    engine
+	engine \
+	interp
 
-SUBDIRS += interp/luainterp \
-           interp/cinterp \
-		   interp/interp_comm
+ui.depends = interp \
+		engine
 
-ui.depends = interp/luainterp
-ui.depends += interp/cinterp
-ui.depends += interp/interp_comm
-ui.depends += engine
-
-luainterp.depends = interp/interp_common
-cinterp.depends = interp/interp_common

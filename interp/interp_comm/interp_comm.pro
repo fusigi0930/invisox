@@ -31,12 +31,12 @@ win32 {
 
 CONFIG(debug, debug|release) {
 	DESTDIR = $$_PRO_FILE_PWD_/../../out/debug
-	MOC_DIR = $$_PRO_FILE_PWD_/../../out/obj/moc
-	OBJECTS_DIR = $$_PRO_FILE_PWD_/../../out/obj/debug
+	MOC_DIR = $$_PRO_FILE_PWD_/../../out/obj/interp_comm/moc
+	OBJECTS_DIR = $$_PRO_FILE_PWD_/../../out/obj/interp_comm/debug
 } else {
 	DESTDIR = $$_PRO_FILE_PWD_/../../out/release
-	MOC_DIR = $$_PRO_FILE_PWD_/../../out/obj/moc
-	OBJECTS_DIR = $$_PRO_FILE_PWD_/../../out/obj/release
+	MOC_DIR = $$_PRO_FILE_PWD_/../../out/obj/interp_comm/moc
+	OBJECTS_DIR = $$_PRO_FILE_PWD_/../../out/obj/interp_comm/release
 }
 
 CV_INC = $$_PRO_FILE_PWD_/opencv/include

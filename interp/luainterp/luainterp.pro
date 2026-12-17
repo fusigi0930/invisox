@@ -37,12 +37,12 @@ QMAKE_CXXFLAGS += \
 
 CONFIG(debug, debug|release) {
 	DESTDIR = $$_PRO_FILE_PWD_/../../out/debug
-	MOC_DIR = $$_PRO_FILE_PWD_/../../out/obj/moc
-	OBJECTS_DIR = $$_PRO_FILE_PWD_/../../out/obj/debug
+	MOC_DIR = $$_PRO_FILE_PWD_/../../out/obj/luainterp/moc
+	OBJECTS_DIR = $$_PRO_FILE_PWD_/../../out/obj/luainterp/debug
 } else {
 	DESTDIR = $$_PRO_FILE_PWD_/../../out/release
-	MOC_DIR = $$_PRO_FILE_PWD_/../../out/obj/moc
-	OBJECTS_DIR = $$_PRO_FILE_PWD_/../../out/obj/release
+	MOC_DIR = $$_PRO_FILE_PWD_/../../out/obj/luainterp/moc
+	OBJECTS_DIR = $$_PRO_FILE_PWD_/../../out/obj/luainterp/release
 }
 
 
@@ -53,10 +53,9 @@ unix {
 }
 win32 | win64 {
 	CONFIG += dll warn_off
-#	QMAKE_LFLAGS+=-Wl,-e,_DllMainCRTStartup@12
 	LIBS += \
     -L$$_PRO_FILE_PWD_/lua-5.3.2/src \
-    -L$$DESTDIR \
+	-L$$DESTDIR \
     -llua
 
 # remove 32 bits libraries

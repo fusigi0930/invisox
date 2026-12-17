@@ -98,6 +98,7 @@ ToolBar {
 			labelText: qsTr("test")
 			tooltip: qsTr("test")
 			onSigClicked: rootBar.sigClickTest()
+            visible: isDebugBuild
 		}
 	}
 }

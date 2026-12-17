@@ -11,6 +11,8 @@ SOURCES += main.cpp \
     chookthread.cpp \
     crecordthread.cpp
 
+SOURCES += ../inc/cbaseinterp.cpp
+
 RESOURCES += qml.qrc
 
 
@@ -31,16 +33,18 @@ HEADERS += \
     chookthread.h \
     crecordthread.h
 
+HEADERS += ../inc/cbaseinterp.h
+
 CONFIG(debug, debug|release) {
 	DESTDIR = $$_PRO_FILE_PWD_/../out/debug
-	MOC_DIR = $$_PRO_FILE_PWD_/../out/obj/moc
-	OBJECTS_DIR = $$_PRO_FILE_PWD_/../out/obj/debug
+	MOC_DIR = $$_PRO_FILE_PWD_/../out/obj/ui/moc
+	OBJECTS_DIR = $$_PRO_FILE_PWD_/../out/obj/ui/debug
 
 	INTERP_LIB = -L$$_PRO_FILE_PWD_/../out/debug
 } else {
 	DESTDIR = $$_PRO_FILE_PWD_/../out/release
-	MOC_DIR = $$_PRO_FILE_PWD_/../out/obj/moc
-	OBJECTS_DIR = $$_PRO_FILE_PWD_/../out/obj/release
+	MOC_DIR = $$_PRO_FILE_PWD_/../out/obj/ui/moc
+	OBJECTS_DIR = $$_PRO_FILE_PWD_/../out/obj/ui/release
 
 	INTERP_LIB = -L$$_PRO_FILE_PWD_/../out/release
 }
@@ -59,4 +63,5 @@ QMAKE_TARGET_COMPANY = "ChuYuan Chiang Personal."
 
 LIBS += $${INTERP_LIB}
 LIBS += -lluainterp -lengine
+LIBS += -lcinterp
 LIBS += -linterp_comm

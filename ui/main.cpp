@@ -3,6 +3,7 @@
 
 #include <QQmlEngine>
 #include <QQmlComponent>
+#include <QQmlContext>
 #include <QQuickView>
 #include "debug.h"
 #include "invisox_common.h"
@@ -33,6 +34,11 @@ int main(int argc, char *argv[])
 #endif
 
 	QQmlApplicationEngine engine;
+#ifdef QT_DEBUG
+    engine.rootContext()->setContextProperty("isDebugBuild", true);
+#else
+    engine.rootContext()->setContextProperty("isDebugBuild", false);
+#endif
 	engine.load(QUrl(QStringLiteral("qrc:///qml/main.qml")));
     QQuickWindow *wnd = qobject_cast<QQuickWindow*>(engine.rootObjects().first());
     HWND hwnd;

@@ -3,6 +3,7 @@
 #include "debug.h"
 #include <iostream>
 #include <sstream>
+#include "ccxx.h"
 
 #ifdef Q_OS_WIN
 #include <windows.h>
@@ -63,18 +64,32 @@ char *g_value[]={
 	"go",
 };
 
-CCInterpreter::CCInterpreter()
+CCInterpreter::CCInterpreter() : mC(nullptr)
 {
+    if (nullptr == mC) {
+        mC = new CCxx;
+    }
+    mC->init();
 }
 
 CCInterpreter::~CCInterpreter() {
-
+    if (mC) {
+        mC->close();
+        delete mC;
+        mC = nullptr;
+    }
 }
 
 int CCInterpreter::run(QString szFile) {
 	if (szFile.isEmpty()) {
 		return -3;
 	}
+    if (nullptr == mC) {
+        return -4;
+    }
+
+    mC->runFile(szFile);
+    _DMSG("%s", QSZ(mC->getResult()));
 
 	return 0;
 }

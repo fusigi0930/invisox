@@ -151,6 +151,7 @@ static cv::Mat cropFrame(QRect *rect) {
     if (cacheFrame.empty()) return cv::Mat();
 
 	if (nullptr == rect || rect->isNull()) {
+        _DMSG("cache frame is empty? %d", cacheFrame.empty());
 		return cacheFrame.clone();
 	}
 	else {
@@ -182,10 +183,12 @@ static cv::Mat getScreen(QRect *rect, int disp_id) {
         capMutex.unlock();
         scDeinit();
         scInit(disp_id);
+        _DMSG("error access lost");
         return cv::Mat();
 	}
 
 	if (hr == DXGI_ERROR_WAIT_TIMEOUT || FAILED(hr)) {
+        _DMSG("wait timeout");
         return cropFrame(rect);
     }
 
@@ -216,6 +219,7 @@ static cv::Mat getScreen(QRect *rect, int disp_id) {
 
     d3dContext->Unmap(stagingTexture, 0);
     cv::cvtColor(fullScreenMat, cacheFrame, cv::COLOR_BGRA2BGR);
+    _DMSG("cap screen finish");
     return cropFrame(rect);
 }
 
@@ -457,8 +461,9 @@ int cmSendEvent(int type, int mode, void *event) {
 }
 
 static double fThreshold = 0.85;
+static int disp_id = 0;
 
-int cmCvMatch(QString img, QString patFile, int left, int top, int width, int height, SMatchData *out, int disp_id) {
+int cmCvMatch(QString img, QString patFile, int left, int top, int width, int height, SMatchData *out) {
 	if (nullptr == out) {
 		_DMSG("out data is null");
 		return 3;
@@ -474,15 +479,17 @@ int cmCvMatch(QString img, QString patFile, int left, int top, int width, int he
 			matScr = getScreen(&rect, disp_id);
 		}
 		else {
+            _DMSG("get screen with nullptr");
 			matScr = getScreen(nullptr, disp_id);
 		}
 	}
 	else {
 		matScr = cv::imread(QSZ(img), cv::IMREAD_UNCHANGED);
 	}
+    _DMSG("pattern path: %s", QSZ(patFile));
 	cv::Mat matPat = cv::imread(QSZ(patFile), cv::IMREAD_UNCHANGED);
 	if (true == matPat.empty() || true == matScr.empty()) {
-		_DMSG("cv matrix object read failed!");
+        _DMSG("cv matrix object read failed!, %d %d", matScr.empty(), matPat.empty());
 		return 2;
 	}
 
@@ -511,6 +518,7 @@ int cmCvMatch(QString img, QString patFile, int left, int top, int width, int he
     _DMSG("max: %f, x: %d, y: %d", maxVal, maxLoc.x, maxLoc.y);
 	out->x = maxLoc.x;
 	out->y = maxLoc.y;
+    out->fScore = maxVal;
 
 	return 0;
 }
